@@ -1,5 +1,6 @@
 const express = require('express');
 const app = express();
+app.use(express.static('views'));
 
 // index.html
 app.get('/', (req, res) => {
@@ -24,6 +25,7 @@ app.get('/contact', (req, res) => {
     res.sendFile(__dirname + "/views/contact.html");
     console.log("Contact page accessed");
 });
+
 
 // start server
 app.listen(3000, () => {
